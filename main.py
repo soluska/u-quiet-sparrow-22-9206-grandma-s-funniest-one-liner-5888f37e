@@ -18,7 +18,12 @@ LIMIT = 120
 
 
 def checked(text):
-    """Return text only if it passes the entry gate."""
+    """Return text only if it passes the entry gate.
+
+    The gate counts characters, so the check counts characters too,
+    and it rejects a line break anywhere rather than trimming one
+    away: what Grandma sends is exactly what the judge reads.
+    """
     text.encode("utf-8")
     if not text.strip():
         raise ValueError("the line must not be blank")
